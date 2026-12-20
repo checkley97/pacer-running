@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a18"><title>PACER — Marathon Coach</title>
+<style>
+:root{--bg:#0e1715;--panel:#17231f;--panel2:#1d2d27;--line:#2b4037;--text:#eff7f1;--muted:#a2b5aa;--green:#8ce0ae;--lime:#c5f28d;--red:#ff8e83;--amber:#f4c56a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 18px}.brand{font-size:25px;font-weight:900;letter-spacing:4px}.brand span{color:var(--green)}.sub{font-size:10px;letter-spacing:1.7px;color:var(--muted);margin-top:3px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--green);font-size:11px;font-weight:700}
+.hero{background:linear-gradient(135deg,#1c3c30,#152820 65%,#1a2923);border:1px solid #345343;border-radius:22px;padding:20px;margin-bottom:14px}.eyebrow{font-size:11px;letter-spacing:1.3px;color:#b4d8c2;font-weight:700}.target{font-size:44px;font-weight:850;letter-spacing:-2px;margin:7px 0 0}.muted{color:var(--muted)}.small{font-size:12px}.progress{height:7px;background:#30473b;border-radius:9px;overflow:hidden;margin:17px 0 7px}.progress i{display:block;height:100%;background:var(--green);width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px}.metric{font-size:27px;font-weight:800;letter-spacing:-1px;margin-top:5px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.sectionhead h2{font-size:18px;margin:0}.btn{background:var(--green);color:#102019;border:0;border-radius:11px;padding:12px 15px;font-weight:800}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#512b29;color:#ffd9d4}.full{width:100%}
+.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#111d19f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.tabs button{background:none;border:0;color:var(--muted);flex:1;max-width:150px;padding:7px 2px;font-size:11px}.tabs button b{display:block;font-size:18px;margin-bottom:3px}.tabs button.active{color:var(--green)}
+.view{display:none}.view.active{display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.workout{border-top:1px solid var(--line);padding:13px 0}.workout:first-child{border-top:0}.tag{font-size:10px;border:1px solid var(--line);padding:4px 8px;border-radius:20px;color:var(--green);white-space:nowrap}.workout strong{display:block}.workout p{font-size:12px;color:var(--muted);margin:5px 0 0}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border-radius:10px;background:#101b17;border:1px solid var(--line);color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.zone{display:grid;grid-template-columns:95px 1fr 75px;align-items:center;gap:8px;padding:11px 0;border-top:1px solid var(--line)}.zonebar{height:7px;background:#2b3c34;border-radius:9px;overflow:hidden}.zonebar i{display:block;height:100%;border-radius:9px}.toast{padding:10px;border-radius:10px;background:#203d2e;color:#c9f6d8;font-size:13px;margin-top:10px}
+.activity{padding:12px 0;border-top:1px solid var(--line)}.activity:first-child{border-top:0}.activity small{display:block;color:var(--muted);margin-top:4px}
+.check{display:flex;align-items:center;gap:9px}.check input{width:auto}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">PACER<span>.</span></div><div class="sub">YOUR PERSONAL MARATHON COACH</div></div><div class="pill">LONDON · 2027</div></header>
+<div class="hero"><div class="row"><div class="eyebrow">RACE DAY · 24 APRIL 2027</div><span class="tag">SUB-3:30 GOAL</span></div><div class="target">3:30:00</div><div class="muted">42.2 km · 4:58/km goal pace</div><div class="progress"><i id="programProgress"></i></div><div class="row small muted"><span id="weekLabel">Week 1 of 18</span><span id="daysLeft">125 days to go</span></div></div>
+<div class="grid three">
+ <div class="card"><div class="small muted">THIS WEEK</div><div class="metric" id="weekKm">0.0 km</div><div class="small muted" id="weekTarget">Plan target · 25 km</div></div>
+ <div class="card"><div class="small muted">TOTAL LOGGED</div><div class="metric" id="totalKm">0.0 km</div><div class="small muted">PACER activities</div></div>
+ <div class="card"><div class="small muted">NEXT SESSION</div><div class="metric" style="font-size:20px" id="nextDistance">5 km</div><div class="small muted" id="nextType">Easy run</div></div>
+</div>
+<nav class="tabs">
+<button class="active" data-view="home"><b>⌂</b>Today</button><button data-view="log"><b>＋</b>Log run</button><button data-view="plan"><b>▦</b>Plan</button><button data-view="progress"><b>↗</b>Progress</button><button data-view="settings"><b>⚙</b>Settings</button>
+</nav>
+<section id="home" class="view active">
+ <div class="sectionhead"><h2>Next up</h2><span class="tag" id="nextDay">TUESDAY</span></div>
+ <div class="card"><div class="row"><span class="tag" id="nextTag">EASY RUN</span><span class="small muted" id="nextDuration">~30 min</span></div><h2 id="nextTitle" style="margin:12px 0 5px;font-size:24px">5 km easy</h2><p class="muted" id="nextDescription" style="line-height:1.5;font-size:13px">Comfortable conversational effort. Keep it relaxed.</p><div class="grid" style="margin:14px 0"><div><div class="small muted">PACE GUIDE</div><b id="nextPace">5:45–6:20/km</b></div><div><div class="small muted">EFFORT / HR</div><b id="nextHr">Z1–Z2 · RPE 3–4</b></div></div><button class="btn full" id="logNext">Log this workout</button></div>
+ <div class="sectionhead"><h2>This week's schedule</h2><span class="small muted" id="scheduleRange"></span></div><div class="card" id="weekSchedule"></div>
+ <div class="card"><div class="eyebrow">PACER COACH</div><h3 id="coachTitle" style="margin:8px 0">Build consistency first</h3><p class="hint" id="coachAdvice">Four manageable runs are the goal. Keep easy days genuinely easy and build endurance gradually.</p></div>
+ <div class="sectionhead"><h2>Training pace guide</h2></div><div class="card" id="paceGuide"></div>
+</section>
+<section id="log" class="view">
+ <div class="sectionhead"><h2>Log a Strava run</h2><span class="tag">MANUAL ENTRY</span></div>
+ <div class="card">
+ <div class="formgrid"><div><label>Date</label><input id="date" type="date"></div><div><label>Run type</label><select id="runType"><option>Easy</option><option>Recovery</option><option>Long run</option><option>Tempo</option><option>Intervals</option><option>Marathon pace</option><option>Other</option></select></div></div>
+ <div class="formgrid"><div><label>Distance (km)</label><input id="distance" type="number" min=".1" max="100" step=".01" placeholder="e.g. 8.50"></div><div><label>Moving time (minutes)</label><input id="duration" type="number" min="1" step=".01" placeholder="e.g. 44.2"></div></div>
+ <div class="formgrid"><div><label>Average HR (bpm)</label><input id="hr" type="number" min="40" max="230" placeholder="Optional"></div><div><label>Max HR (bpm)</label><input id="maxhr" type="number" min="40" max="230" placeholder="Optional"></div></div>
+ <div class="formgrid"><div><label>Elevation gain (m)</label><input id="elevation" type="number" min="0" placeholder="Optional"></div><div><label>Effort (1–10)</label><select id="effort"><option value="2">2 · Very easy</option><option value="3" selected>3 · Easy</option><option value="4">4 · Comfortable</option><option value="5">5 · Moderate</option><option value="6">6 · Hard</option><option value="7">7 · Very hard</option><option value="8">8 · Very hard+</option><option value="9">9 · Near max</option><option value="10">10 · Maximal</option></select></div></div>
+ <label>How did it feel? (optional)</label><textarea id="notes" rows="2" placeholder="Weather, legs, route, anything worth noting..."></textarea>
+ <p class="hint" id="pacePreview">Enter distance and moving time to calculate average pace.</p>
+ <button class="btn full" id="saveRun">Save activity & update coach</button><div id="message" aria-live="polite"></div>
+ </div>
+ <p class="hint">Use moving time from Strava for pace consistency. Run data is stored on this device/browser. It is not automatically imported from Strava.</p>
+</section>
+<section id="plan" class="view">
+ <div class="sectionhead"><h2>18-week marathon plan</h2><span class="tag">PROVISIONAL</span></div>
+ <div class="card"><p class="hint">A progressive outline built from your current ~21 km/week baseline. Weekly totals are planning guides, not quotas. The app will flag fatigue and suggest holding or reducing training when appropriate.</p><div id="planList"></div></div>
+ <div class="sectionhead"><h2>Strength & mobility</h2></div>
+ <div class="card"><h3 style="margin:0 0 8px">Strength A · Monday</h3><p class="hint">Goblet or back squat · Romanian deadlift · split squat · standing calf raise · plank. Start with 2–3 sets of 6–12 reps, leaving 2–3 reps in reserve.</p><hr style="border-color:var(--line);border-width:1px 0 0;margin:13px 0"><h3 style="margin:0 0 8px">Strength B · Wednesday</h3><p class="hint">Step-ups · hip thrust · hamstring curl · single-leg calf raise · side plank. Start with 2–3 sets of 8–12 reps.</p><p class="hint">Keep sessions controlled. Reduce lower-body strength volume during peak weeks and taper. Avoid training to failure.</p></div>
+</section>
+<section id="progress" class="view">
+ <div class="sectionhead"><h2>Your progress</h2></div>
+ <div class="grid"><div class="card"><div class="small muted">5K PERSONAL BEST</div><div class="metric">19:52</div></div><div class="card"><div class="small muted">10K PERSONAL BEST</div><div class="metric">43:53</div></div><div class="card"><div class="small muted">MONTHLY BASELINE</div><div class="metric">100 km</div></div><div class="card"><div class="small muted">LONGEST RECORDED</div><div class="metric">30 km</div></div></div>
+ <div class="sectionhead"><h2>Activity history</h2><span class="small muted" id="activityCount">0 runs</span></div><div class="card" id="history"><p class="hint">No runs logged yet. Add your first activity to start tracking.</p></div>
+ <div class="sectionhead"><h2>Weekly distance</h2></div><div class="card" id="weeklyHistory"><p class="hint">Your weekly mileage will appear as you log runs.</p></div>
+</section>
+<section id="settings" class="view">
+ <div class="sectionhead"><h2>Training settings</h2></div>
+ <div class="card"><div class="formgrid"><div><label>Observed max HR</label><input id="maxSetting" type="number" min="120" max="230" value="200"></div><div><label>Resting HR</label><input id="restSetting" type="number" min="35" max="100" value="55"></div></div><label>Current weekly baseline (km)</label><input id="baseline" type="number" min="5" max="150" value="21"><label>Race goal</label><input value="3:30:00 · London Marathon · 24 April 2027" disabled><button class="btn full" id="saveSettings" style="margin-top:14px">Save settings & recalculate zones</button><div id="settingsMessage"></div></div>
+ <div class="sectionhead"><h2>Heart-rate zones</h2><span class="tag">KARVONEN ESTIMATE</span></div><div class="card"><p class="hint">Calculated from heart-rate reserve using your observed maximum and resting HR. These are provisional estimates; a measured lactate-threshold test or reliable field assessment is better for setting running zones.</p><div id="zones"></div></div>
+ <div class="card"><h3 style="margin:0 0 8px">About your coaching</h3><p class="hint">PACER is a training aid, not a medical device or a substitute for a qualified coach. It uses simple rules based on your logged distance, pace, effort and heart rate. It cannot diagnose injury or accurately predict race performance from a few activities. Stop if you experience chest pain, faintness or unusual symptoms.</p><button class="btn secondary full" id="export">Export run data (CSV)</button><button class="btn danger full" id="reset" style="margin-top:9px">Delete all PACER data</button></div>
+</section>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), key='pacer_v1_data';
+const defaults={runs:[],max:200,rest:55,baseline:21};
+let state;try{state=JSON.parse(localStorage.getItem(key))||defaults}catch(e){state=defaults}
+state={...defaults,...state};
+const race=new Date('2027-04-24T09:00:00');
+const start=new Date('2026-12-21T00:00:00');
+const plans=[
+[25,5,5,4,11,'Foundation'],[27,6,6,4,11,'Foundation'],[29,6,7,4,12,'Foundation'],[25,5,6,4,10,'Cutback'],
+[32,7,7,5,13,'Endurance'],[35,7,8,5,15,'Endurance'],[38,8,8,5,17,'Endurance'],[32,7,7,4,14,'Cutback'],
+[40,8,9,5,18,'Endurance'],[43,9,9,5,20,'Endurance'],[46,9,10,6,21,'Marathon specific'],[38,8,8,5,17,'Cutback'],
+[48,9,10,6,23,'Peak'],[50,10,10,6,24,'Peak'],[42,9,9,5,19,'Taper'],[32,7,7,4,14,'Taper'],[23,6,6,3,8,'Race taper'],[50.2,5,3,42.2,0,'Race week']
+];
+const paceSec=s=>{let [m,ss]=s.split(':').map(Number);return m*60+ss};
+const fmt=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const dayFmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+function save(){localStorage.setItem(key,JSON.stringify(state))}
+function zones(){let h=state.max-state.rest;let bands=[[.50,.60,'Z1','Recovery','#76b8ee'],[.60,.70,'Z2','Aerobic','#79d6a2'],[.70,.80,'Z3','Steady','#f2cc72'],[.80,.90,'Z4','Threshold','#ef9b68'],[.90,1,'Z5','High intensity','#ed7c7c']];$('zones').innerHTML=bands.map(([a,b,z,n,c])=>{let lo=Math.round(state.rest+h*a),hi=Math.round(state.rest+h*b);return `<div class="zone"><div><b>${z}</b><div class="small muted">${n}</div></div><div class="zonebar"><i style="width:${b*100}%;background:${c}"></i></div><b style="text-align:right">${lo}–${hi}</b></div>`}).join('')}
+function currentWeek(){let n=Math.floor((new Date()-start)/604800000);return Math.max(0,Math.min(17,n))}
+function weekStart(n){return new Date(start.getTime()+n*604800000)}
+function weekRuns(n){let a=weekStart(n),b=new Date(a.getTime()+604800000);return state.runs.filter(r=>{let d=new Date(r.date+'T12:00:00');return d>=a&&d<b})}
+function paceGuide(){return [['Recovery','6:00–6:40/km','Very easy; relaxed'],['Easy / aerobic','5:40–6:20/km','Conversational; mostly Z2'],['Steady','5:15–5:35/km','Controlled aerobic'],['Threshold','4:30–4:45/km','Comfortably hard; controlled reps'],['Intervals','4:00–4:20/km','Short repetitions with recovery'],['Marathon goal','4:58/km','Goal pace, introduced progressively']]}
+function renderPaces(){$('paceGuide').innerHTML=paceGuide().map(x=>`<div class="workout row"><div><strong>${x[0]}</strong><p>${x[2]}</p></div><b>${x[1]}</b></div>`).join('')}
+function nextWorkout(){
+ let n=currentWeek(),p=plans[n], logged=weekRuns(n),days=['Tuesday','Thursday','Saturday','Sunday'];
+ let workouts=[
+ {day:'Tuesday',d:p[1],type:n<3?'Easy aerobic':n<8?'Controlled tempo / intervals':'Quality session',pace:n<3?'5:40–6:20/km':n<8?'4:30–4:50/km':'4:15–4:50/km',hr:n<3?'Z2 · RPE 3–4':'Z3–Z4 · RPE 6–7',desc:n<3?'Build a relaxed aerobic habit. Finish feeling you could do more.':'Warm up for 10–15 minutes, complete the prescribed controlled work, then cool down. Avoid racing the session.'},
+ {day:'Thursday',d:p[2],type:n<5?'Easy aerobic':'Steady / marathon pace',pace:n<5?'5:40–6:20/km':'5:05–5:30/km',hr:'Z2–Z3 · RPE 3–5',desc:'Keep this session controlled. If Tuesday left you fatigued, make this an easy run.'},
+ {day:'Saturday',d:p[3],type:n===17?'London Marathon':'Recovery run',pace:n===17?'4:58/km goal pace':'6:00–6:40/km',hr:n===17?'Run by effort; avoid chasing HR':'Z1–low Z2 · RPE 2–3',desc:n===17?'Race day. Start controlled, fuel consistently and adjust pace to conditions.':'Short, gentle run. You should finish fresher than you started.'},
+ {day:'Sunday',d:p[4],type:n===17?'Rest / recovery':'Long easy run',pace:n===17?'Rest':'5:45–6:25/km',hr:n===17?'Recovery':'Mostly Z2 · RPE 3–4',desc:n===17?'Rest, eat well and recover after the marathon.':'Build endurance at a relaxed effort. Do not force marathon pace into long runs yet.'}
+ ];
+ let all=workouts.map((w,i)=>({...w,done:logged.some(r=>r.type===['Easy','Tempo','Recovery','Long run'][i]&&r.d>=w.d*.8)}));
+ let next=all.find(w=>!w.done);
+ if(!next){next={...workouts[0],day:'Next available',type:'Recovery / easy',desc:'You have logged the planned sessions for this week. Take recovery seriously; the next week begins Tuesday.'}}
+ return {all,next,p};
+}
+function coachAdvice(){
+ let n=currentWeek(),wr=weekRuns(n),p=plans[n],km=wr.reduce((s,r)=>s+r.d,0);
+ let hard=wr.filter(r=>Number(r.effort)>=7).length,high=wr.filter(r=>r.hr&&Number(r.hr)>state.rest+(state.max-state.rest)*.8).length;
+ if(hard>=2||high>=2)return ['Ease off the next session','You have logged multiple hard or high-heart-rate efforts this week. Replace the next quality workout with an easy run or rest day.'];
+ if(km>p[0]*1.15)return ['Protect your recovery','You are already above the planned weekly distance. Avoid adding extra mileage just to chase a number.'];
+ if(wr.some(r=>Number(r.effort)>=8))return ['Prioritise recovery','A very hard effort is logged. Keep the next run easy, or rest if you feel unusually fatigued.'];
+ return ['Build consistency first',`You have logged ${km.toFixed(1)} km this week against a planning guide of ${p[0]} km. Keep easy days easy and build gradually.`];
+}
+function render(){
+ let n=currentWeek(),p=plans[n],wr=weekRuns(n),km=wr.reduce((s,r)=>s+r.d,0),total=state.runs.reduce((s,r)=>s+r.d,0),nw=nextWorkout(),adv=coachAdvice();
+ $('weekKm').textContent=km.toFixed(1)+' km';$('totalKm').textContent=total.toFixed(1)+' km';$('weekTarget').textContent='Plan guide · '+p[0]+' km';
+ $('weekLabel').textContent=`Week ${n+1} of 18 · ${p[5]}`;$('programProgress').style.width=((n+1)/18*100)+'%';
+ $('daysLeft').textContent=Math.max(0,Math.ceil((race-new Date())/86400000))+' days to go';
+ $('nextDistance').textContent=nw.next.d+' km';$('nextType').textContent=nw.next.type;
+ $('nextDay').textContent=nw.next.day.toUpperCase();$('nextTag').textContent=nw.next.type.toUpperCase();$('nextTitle').textContent=nw.next.d+' km '+nw.next.type.toLowerCase();$('nextDescription').textContent=nw.next.desc;$('nextPace').textContent=nw.next.pace;$('nextHr').textContent=nw.next.hr;$('nextDuration').textContent='~'+Math.round(nw.next.d*6)+' min';
+ $('coachTitle').textContent=adv[0];$('coachAdvice').textContent=adv[1];
+ $('scheduleRange').textContent=dayFmt(weekStart(n));$('weekSchedule').innerHTML=nw.all.map(w=>`<div class="workout row"><div><strong>${w.day} · ${w.d} km</strong><p>${w.type} · ${w.pace}</p></div><span class="tag">${w.done?'LOGGED':'PLANNED'}</span></div>`).join('');
+ $('planList').innerHTML=plans.map((q,i)=>`<details ${i===n?'open':''} style="border-top:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;font-weight:700">Week ${i+1} · ${dayFmt(weekStart(i))} <span class="muted" style="font-weight:400"> · ${q[0]} km · ${q[5]}</span></summary><p class="hint" style="margin:10px 0">Tue ${q[1]} km · Thu ${q[2]} km · Sat ${q[3]} km · Sun ${q[4]} km</p></details>`).join('');
+ $('history').innerHTML=state.runs.length?state.runs.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<div class="activity"><div class="row"><b>${r.d.toFixed(2)} km · ${r.pace}/km</b><span class="tag">${r.type}</span></div><small>${r.date} · ${r.t.toFixed(1)} min · RPE ${r.effort}${r.hr?' · '+r.hr+' bpm':''}${r.note?' · '+r.note:''}</small></div>`).join(''):'<p class="hint">No runs logged yet.</p>';
+ $('activityCount').textContent=state.runs.length+' runs';
+ let weeks=Array.from({length:Math.min(8,n+1)},(_,i)=>n-Math.min(7,n)-0+i).filter(x=>x>=0);
+ $('weeklyHistory').innerHTML=weeks.map(i=>{let v=weekRuns(i).reduce((s,r)=>s+r.d,0);return `<div class="row" style="margin:9px 0"><span class="small">Week ${i+1}</span><div style="flex:1;background:#2b3c34;height:7px;border-radius:9px;overflow:hidden"><i style="display:block;background:var(--green);height:100%;width:${Math.min(100,v/Math.max(1,plans[i][0])*100)}%"></i></div><b class="small">${v.toFixed(1)} km</b></div>`}).join('')||'<p class="hint">No mileage yet.</p>';
+ zones();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));});
+$('date').value=new Date().toISOString().slice(0,10);
+function pacePreview(){let d=+$('distance').value,t=+$('duration').value;if(d>0&&t>0){let s=Math.round(t*60/d);$('pacePreview').textContent='Average pace: '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' /km';}else $('pacePreview').textContent='Enter distance and moving time to calculate average pace.'}
+['distance','duration'].forEach(id=>$(id).addEventListener('input',pacePreview));
+$('logNext').onclick=()=>{document.querySelector('[data-view="log"]').click();let n=nextWorkout().next;$('distance').value=n.d;$('runType').value=n.type.toLowerCase().includes('recovery')?'Recovery':n.type.toLowerCase().includes('long')?'Long run':n.type.toLowerCase().includes('tempo')?'Tempo':'Easy';pacePreview()};
+$('saveRun').onclick=()=>{let d=+$('distance').value,t=+$('duration').value;if(!d||!t||d<=0||t<=0){$('message').innerHTML='<div class="toast">Enter a valid distance and moving time.</div>';return}let s=Math.round(t*60/d);state.runs.push({date:$('date').value,d,t,hr:$('hr').value,maxhr:$('maxhr').value,elev:$('elevation').value,effort:$('effort').value,note:$('notes').value,type:$('runType').value,pace:fmt(s)});save();render();$('message').innerHTML='<div class="toast">Activity saved. Your training dashboard has been updated.</div>';['distance','duration','hr','maxhr','elevation','notes'].forEach(id=>$(id).value='');document.querySelector('[data-view="home"]').click()};
+$('maxSetting').value=state.max;$('restSetting').value=state.rest;$('baseline').value=state.baseline;
+$('saveSettings').onclick=()=>{state.max=+$('maxSetting').value;state.rest=+$('restSetting').value;state.baseline=+$('baseline').value;if(state.max<=state.rest||state.max>230||state.rest<35){$('settingsMessage').innerHTML='<div class="toast">Check your heart-rate values.</div>';return}save();render();$('settingsMessage').innerHTML='<div class="toast">Settings saved.</div>'};
+$('export').onclick=()=>{let rows=[['date','distance_km','moving_minutes','pace','type','avg_hr','max_hr','elevation_m','effort','notes'],...state.runs.map(r=>[r.date,r.d,r.t,r.pace,r.type,r.hr,r.maxhr,r.elev,r.effort,r.note])];let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pacer-runs.csv';a.click();URL.revokeObjectURL(a.href)};
+$('reset').onclick=()=>{if(confirm('Permanently delete all PACER runs and settings from this browser?')){localStorage.removeItem(key);state={...defaults};$('maxSetting').value=state.max;$('restSetting').value=state.rest;$('baseline').value=state.baseline;render()}};
+render();
+})();
+</script>
+</body></html>
